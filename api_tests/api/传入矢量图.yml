@@ -1,0 +1,15 @@
+info:
+  name: 传入矢量图
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: POST http://localhost:8000/api/detect
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

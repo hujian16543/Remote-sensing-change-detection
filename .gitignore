@@ -1,0 +1,24 @@
+# Build outputs
+build/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Uploaded / generated data
+data/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+*.egg-info/
+.venv/
+venv/

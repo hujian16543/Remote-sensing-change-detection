@@ -1,0 +1,15 @@
+{
+    "C_Cpp.default.compilerPath": "C:/Users/Hujian/DevCode/msys64/mingw64/bin/g++.exe",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/build/compile_commands.json"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python.analysis.extraPaths":["${workspaceFolder}/build"],
+    "cmake.sourceDirectory": "C:/Users/Hujian/source/遥感变化检测/src/core",
+    "cmake.configureArgs": [
+"-DPython_ROOT_DIR=C:/Users/Hujian/DevCode/python/python3.14",
+
+"-Dnanobind_DIR=C:/Users/Hujian/DevCode/python/python3.14/Lib/site-packages/nanobind/cmake"
+    ]
+
+}
