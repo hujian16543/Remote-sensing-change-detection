@@ -22,3 +22,9 @@ Thumbs.db
 *.egg-info/
 .venv/
 venv/
+
+#api
+api_tests/
+
+#plan
+CAREER_PLAN.md

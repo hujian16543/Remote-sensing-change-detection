@@ -1,0 +1,51 @@
+# ============ 阶段 1：编译 C++ ============
+FROM python:3.12 AS builder
+
+# 装编译工具链 + GDAL + 依赖（先用清华源加速 apt 下载）
+RUN sed -i 's/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
+    g++ \
+    cmake \
+    libgdal-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 装 nanobind（编译时需要）+ numpy
+RUN pip install nanobind numpy
+
+# 复制 C++ 源码
+COPY src/core /build/src/core
+
+# 编译
+WORKDIR /build/src/core
+RUN cmake -B build \
+    -Dnanobind_DIR=$(python -c "import nanobind;print(nanobind.__path__[0])")/cmake \
+    && cmake --build build -j$(nproc)
+
+# ============ 阶段 2：运行时 ============
+FROM python:3.12-slim AS runtime
+
+# 装 GDAL 运行时库（C++ 模块要加载 libgdal.so）（先用清华源加速 apt 下载）
+RUN sed -i 's/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
+    libgdal-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 装 Python 依赖
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# 复制后端代码
+COPY src/backend /app/src/backend
+
+# 复制编译产物（.so 文件）
+COPY --from=builder /build/src/core/build/libspatial.so /app/build/
+COPY --from=builder /build/src/core/build/_spatial*.so /app/build/
+
+# 让动态链接器找到 libspatial.so / libgdal.so
+ENV LD_LIBRARY_PATH=/app/build
+EXPOSE 8000
+
+WORKDIR /app/src/backend
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

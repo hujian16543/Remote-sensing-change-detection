@@ -118,7 +118,10 @@ void write_raster(const std::string& path,
     }
 
     // ④ 写入空间参考
-    dataset->SetGeoTransform(geo_transform);
+    // GDAL SetGeoTransform 要求非 const double*，先把 const 入参拷贝成可变数组
+    double gt_copy[6];
+    for (int i = 0; i < 6; ++i) gt_copy[i] = geo_transform[i];
+    dataset->SetGeoTransform(gt_copy);
     dataset->SetProjection(projection.c_str());
 
     // ⑤ 逐波段写入像素

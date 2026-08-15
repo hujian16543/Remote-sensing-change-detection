@@ -4,8 +4,9 @@ import sys
 
 mingw_bin = r"C:\\Users\\Hujian\\DevCode\\msys64\\mingw64\\bin"
 build_dir = os.path.normpath(os.path.join(os.path.dirname(__file__),"..","..","build"))
-os.add_dll_directory(mingw_bin)
-os.add_dll_directory(build_dir)
+if os.name == "nt":
+    os.add_dll_directory(mingw_bin)
+    os.add_dll_directory(build_dir)
 sys.path.insert(0, build_dir)
 
 from fastapi import FastAPI

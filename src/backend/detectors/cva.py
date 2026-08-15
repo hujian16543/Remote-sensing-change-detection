@@ -59,7 +59,7 @@ def _otsu(data: np.ndarray) -> float:
             max_variance = variance
             best_threshold = bin_centers[i]
 
-        return best_threshold
+    return best_threshold
     
 
     #缺点，格式不灵通，只可以256*256
